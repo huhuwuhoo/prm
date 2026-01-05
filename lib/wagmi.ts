@@ -1,16 +1,19 @@
 // lib/wagmi.ts
-import { configureChains, createConfig } from 'wagmi';
-import { publicProvider } from 'wagmi/providers/public';
+import { createConfig } from 'wagmi';
 import { baseSepolia } from 'wagmi/chains';
 import { getDefaultWallets } from '@rainbow-me/rainbowkit';
+import { createPublicClient, http } from 'viem';
 
 // NOTE: Project ID and CORE_ADDRESS inserted as requested (plaintext in repo)
 const PROJECT_ID = 'db2fa52a63be115cb4a12cb5cbfeac86';
 
-const { chains, publicClient, webSocketPublicClient } = configureChains(
-  [baseSepolia],
-  [publicProvider()]
-);
+const chains = [baseSepolia];
+
+// Create a viem public client pointing to Base Sepolia RPC
+const publicClient = createPublicClient({
+  chain: baseSepolia,
+  transport: http('https://sepolia.base.org'),
+});
 
 const { connectors } = getDefaultWallets({
   appName: 'Praem Protocol',
@@ -22,7 +25,6 @@ export const wagmiConfig = createConfig({
   autoConnect: true,
   connectors,
   publicClient,
-  webSocketPublicClient,
 });
 
 export { chains, publicClient };
