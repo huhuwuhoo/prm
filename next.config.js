@@ -1,18 +1,14 @@
-/** next.config.js */
 const path = require('path');
 
 const nextConfig = {
   reactStrictMode: true,
-  experimental: { appDir: true },
-  webpack: (config, { isServer }) => {
-    // Alias RN async storage to browser shim
+  webpack: (config) => {
     config.resolve = config.resolve || {};
     config.resolve.alias = {
       ...(config.resolve.alias || {}),
-      '@react-native-async-storage/async-storage': path.resolve(__dirname, 'shims/async-storage.ts'),
+      '@react-native-async-storage/async-storage': path.resolve(__dirname, 'shims/async-storage.js'),
+      'pino-pretty': path.resolve(__dirname, 'shims/pino-pretty.js'),
     };
-
-    // Prevent webpack trying to polyfill certain node builtins
     config.resolve.fallback = {
       ...(config.resolve.fallback || {}),
       fs: false,
@@ -22,7 +18,6 @@ const nextConfig = {
       path: false,
       os: false,
     };
-
     return config;
   },
 };
